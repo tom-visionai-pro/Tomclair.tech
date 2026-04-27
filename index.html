@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomclair.tech | IA & Développement</title>
+    <meta name="description" content="Découvrez l'univers de Tom, créateur digital passionné par l'Intelligence Artificielle et le développement de Jarvis.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="neural-bg"></canvas>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Tomclair.tech</div>
+            <div class="system-meta-nav">
+                <span id="current-date">--/--/--</span>
+                <span id="clock">00:00:00</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Accueil</a>
+                <a href="#dashboard">Système</a>
+                <a href="#features">Capacités</a>
+                <a href="#chatbot">Chatbot</a>
+                <a href="#support">Questions</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Download Modal -->
+    <div id="download-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">VÉRIFICATION DE SÉCURITÉ</h2>
+            <p id="modal-desc">Veuillez confirmer que vous n'êtes pas un robot pour démarrer la transmission.</p>
+            
+            <div class="captcha-box" onclick="verifyAndDownload()">
+                <div class="captcha-check"></div>
+                <span>Je ne suis pas un robot</span>
+                <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" alt="reCAPTCHA" width="25">
+            </div>
+
+            <div id="manual-download-wrap" style="display: none; margin-top: 1.5rem;">
+                <p style="font-size: 0.8rem; margin-bottom: 0.5rem;">Transmission initialisée :</p>
+                <a id="manual-link" href="#" class="dl-btn" style="padding: 10px 20px;">DÉMARRER LE TÉLÉCHARGEMENT</a>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <span class="cancel-btn" onclick="closeModal()">ANNULER</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-visual-bg">
+                <img src="jarvis_core.png" alt="" class="core-visual">
+            </div>
+            <div class="hero-container centered">
+                <div class="hero-content reveal">
+                    <div class="system-status-pills">
+                        <span class="status-pill"><span class="dot"></span> SYSTEM ONLINE</span>
+                    </div>
+                    <h1 class="premium-title">JARVIS AI</h1>
+                    <p class="premium-subtitle">
+                        La nouvelle génération d'assistance personnelle. 
+                        Propulser votre écosystème numérique avec le calcul neuronal avancé.
+                    </p>
+
+
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard-section reveal">
+            <div class="connections-container">
+                <a href="https://github.com/tom-visionai-pro/JARVIS-AI" target="_blank" class="connection-card github">
+                    <div class="connection-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    </div>
+                    <div class="connection-info">
+                        <span class="connection-label">Dépôt GitHub</span>
+                        <span class="connection-value">tom-visionai-pro/JARVIS-AI</span>
+                    </div>
+                </a>
+                
+                <a href="https://www.tiktok.com/@tom_visionai_pro" target="_blank" class="connection-card tiktok">
+                    <div class="connection-icon">
+                        <svg viewBox="0 0 448 512" fill="currentColor"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                    </div>
+                    <div class="connection-info">
+                        <span class="connection-label">Profil TikTok</span>
+                        <span class="connection-value">@tom_visionai_pro</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+
+            <!-- New Voice Visualizer -->
+            <div class="visualizer-container reveal">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- File Explorer -->
+                <!-- Secure File Explorer -->
+                <div class="explorer-window reveal" style="grid-column: span 2;">
+                    <div class="window-header">
+                        <span>EXPLORER: JARVIS_ROOT (SECURE_ACCESS)</span>
+                        <div class="window-controls">
+                            <span class="status-dot">RO</span><span class="status-dot">ENC</span><span>🔒</span>
+                        </div>
+                    </div>
+                    <div class="explorer-body">
+                        <div class="file-sidebar">
+                            <div class="file-item active" onclick="previewFile('main')"><span class="icon">🐍</span> main2.py</div>
+                            <div class="file-item" onclick="previewFile('agent')"><span class="icon">🐍</span> jarvis_agent.py</div>
+                            <div class="file-item" onclick="previewFile('install')"><span class="icon">⚙️</span> install.bat</div>
+                            <div class="file-item" onclick="previewFile('env')"><span class="icon">🔑</span> .env</div>
+                            <div class="file-item" onclick="previewFile('config')"><span class="icon">⚙️</span> config.json</div>
+                        </div>
+                        <div class="code-preview">
+                            <div class="preview-header">
+                                <span id="active-file">main2.py</span>
+                                <span class="status-msg">READ_ONLY</span>
+                            </div>
+                            <div class="code-container no-select">
+                                <pre id="file-content">
+import os
+import jarvis_engine
+
+# System Initialization
+core = jarvis_engine.Core()
+core.initialize(security_level="MAX")
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Security Alert Overlay -->
+                    <div id="security-alert" class="security-toast">
+                        <span class="lock-icon">🔒</span>
+                        <div class="toast-text">
+                            <strong>ACTION BLOQUÉE</strong>
+                            <span>Protocole de sécurité Admin actif. Copie interdite.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+        <section id="features">
+            <h2 class="section-title reveal">Capacités & Commandes</h2>
+            <div class="command-grid">
+                <div class="command-card reveal">
+                    <span class="cmd-icon">🗣️</span>
+                    <h4>Vocal</h4>
+                    <p>"Jarvis, quelle est la météo ?"</p>
+                </div>
+                <div class="command-card reveal">
+                    <span class="cmd-icon">📺</span>
+                    <h4>Média</h4>
+                    <p>"Ouvre YouTube et cherche du Lo-Fi"</p>
+                </div>
+                <div class="command-card reveal">
+                    <span class="cmd-icon">🏠</span>
+                    <h4>Domotique</h4>
+                    <p>"Allume les lumières du salon"</p>
+                </div>
+                <div class="command-card reveal">
+                    <span class="cmd-icon">🧠</span>
+                    <h4>IA</h4>
+                    <p>"Analyse ce code et optimise-le"</p>
+                </div>
+            </div>
+
+            <div class="specs-container reveal">
+                <h3>Spécifications Techniques</h3>
+                <div class="specs-list">
+                    <div class="spec-item"><span>Moteur IA:</span> Gemini 1.5 Pro / Groq (Llama 3)</div>
+                    <div class="spec-item"><span style="color: #ff5f56;">Langage:</span> Python 3.12.9 (OBLIGATOIRE)</div>
+                    <div class="spec-item"><span>Temps de Réponse:</span> < 500ms</div>
+                    <div class="spec-item"><span>Mémoire:</span> Persistante (JSON DB)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="chatbot" class="chatbot-section reveal">
+            <h2 class="section-title">Assistant Jarvis AI</h2>
+            <div class="chat-container">
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <div class="jarvis-mini-core"></div>
+                        <div class="chat-status">
+                            <span class="chat-name">JARVIS AI</span>
+                            <span class="chat-online" style="color: #f59e0b;">MAINTENANCE / DÉVELOPPEMENT</span>
+                        </div>
+                    </div>
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message jarvis">
+                            <strong>[PROTOCOLE DE SÉCURITÉ ACTIF]</strong><br><br>
+                            L'interface de discussion neuronale est temporairement **indisponible**. 
+                            <br><br>
+                            <strong>Raison :</strong> Tom procède actuellement à une mise à niveau du noyau (Kernel Upgrade) vers la version Pro. 
+                            L'IA est en phase de calibration pour garantir une précision de réponse optimale.
+                            <br><br>
+                            <strong>DATE D'INITIALISATION OFFICIELLE :</strong> <span style="color: var(--accent-color);">02 MAI 2026</span>
+                            <br><br>
+                            <em>Revenez prochainement pour l'accès complet.</em>
+                        </div>
+                    </div>
+                    <div class="chat-input-area" style="opacity: 0.5; pointer-events: none;">
+                        <input type="text" id="chat-input" placeholder="Saisie bloquée durant la maintenance..." disabled>
+                        <button id="chat-send" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="support">
+            <h2 class="section-title reveal">Assistance & FAQ</h2>
+            <div class="faq-container reveal">
+                <div class="faq-item">
+                    <div class="faq-question">Comment puis-je installer Jarvis ? <span class="plus">+</span></div>
+                    <div class="faq-answer">Utilisez le fichier install.bat présent dans le dossier racine pour configurer automatiquement l'environnement Python.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Quelles APIs sont nécessaires ? <span class="plus">+</span></div>
+                    <div class="faq-answer">Vous aurez besoin de clés pour Gemini, Groq et éventuellement YouTube selon les modules activés.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Jarvis est-il compatible mobile ? <span class="plus">+</span></div>
+                    <div class="faq-answer">Oui, une interface dédiée est disponible dans le dossier /mobile pour un accès distant.</div>
+                </div>
+            </div>
+
+            <div class="contact-container reveal">
+                <div class="contact-grid">
+                    <div class="contact-info-side">
+                        <div class="system-status-badge">COMM_LINK: ONLINE</div>
+                        <h3>CONTACT SYSTÈME</h3>
+                        <p>Une question sur Jarvis ? Une suggestion d'optimisation ? Envoyez un message via le terminal sécurisé.</p>
+                        <div class="contact-methods">
+                            <div class="method">
+                                <span class="method-icon">📍</span>
+                                <span>Localisation: France / Digital</span>
+                            </div>
+                            <div class="method">
+                                <span class="method-icon">⏱️</span>
+                                <span>Réponse moyenne: < 24h</span>
+                            </div>
+                        </div>
+                        <div class="contact-blueprint"></div>
+                    </div>
+
+                    <div class="contact-form-side">
+                        <form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+                            <input type="hidden" name="access_key" value="42e1bd3d-5ef8-42c7-bb4b-cd7335bfbe16">
+                            <input type="hidden" name="subject" value="Nouveau Message Système - Jarvis AI">
+                            
+                            <div class="input-group">
+                                <label>IDENTIFIANT</label>
+                                <input type="text" name="name" placeholder="Votre nom" required>
+                            </div>
+                            <div class="input-group">
+                                <label>ADRESSE DE RÉPONSE</label>
+                                <input type="email" name="email" placeholder="mail@exemple.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label>MESSAGE</label>
+                                <textarea name="message" rows="5" placeholder="Initialisation de la saisie..." required></textarea>
+                            </div>
+                            <button type="submit" class="cta-button" style="width: 100%;" id="send-btn">TRANSMETTRE AU RÉSEAU</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tom. Fait avec passion.</p>
+    </footer>
+
+    <div id="jarvis-status-overlay" class="jarvis-overlay">
+        <div class="overlay-content">
+            <div class="jarvis-pulsing-core">
+                <img src="jarvis_core.png" alt="Jarvis Core" class="anim-core">
+                <div class="ring-anim"></div>
+                <div class="ring-anim"></div>
+            </div>
+            <h2 class="anim-text">TRANSMISSION EN COURS...</h2>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="jarvis-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
